@@ -193,7 +193,7 @@ services:
       type: Recreate
     image:
       repository: tenant-service
-      tag: "5.0.160-contacts-ux"
+      tag: "5.0.161-new-brands-campaign"
     service:
       port: 8080
       targetPort: 8080
