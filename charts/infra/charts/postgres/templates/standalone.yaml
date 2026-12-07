@@ -99,6 +99,13 @@ spec:
         - name: postgres
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
+          # Kernel 7.0.0-44 (Ubuntu) labels forked postgres children "cri-containerd.apparmor.d//&unconfined",
+          # and k3s's default profile then denies signals between them: the startup process can't signal
+          # the checkpointer, gives up after 60s ("could not signal for checkpoint: Permission denied")
+          # and postgres never finishes crash recovery. Run this container outside that profile.
+          securityContext:
+            appArmorProfile:
+              type: Unconfined
           ports:
             - containerPort: 5432
               name: postgres
