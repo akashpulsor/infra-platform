@@ -800,6 +800,18 @@ it tenant-service answers YouTube requests with 503 "not set up yet". */}}
       name: {{ .Values.secrets.showcase.name }}
       key: {{ .Values.secrets.showcase.apolloApiKeyKey }}
       optional: true
+- name: LANDING_LEAD_WEBHOOK_SECRET
+  valueFrom:
+    secretKeyRef:
+      name: {{ .Values.secrets.showcase.name }}
+      key: {{ .Values.secrets.showcase.landingLeadWebhookSecretKey }}
+      optional: true
+- name: LANDING_LEAD_NOTIFY_TO
+  valueFrom:
+    secretKeyRef:
+      name: {{ .Values.secrets.showcase.name }}
+      key: {{ .Values.secrets.showcase.landingLeadNotifyToKey }}
+      optional: true
 {{- end -}}
 
 

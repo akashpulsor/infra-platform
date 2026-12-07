@@ -171,6 +171,11 @@ services:
       - /api/v1/public/youtube
       # Chrome extension API, authenticated by the extension's own token (rule 39).
       - /api/v1/extension
+      # Landing-page leads from the dalaillama.in Worker, mailed to the owner. A POST that sends
+      # mail: no gateway retries (a retry would mail the lead twice).
+      - path: /api/v1/webhooks/landing-leads
+        timeout: 30s
+        retries: false
       - /ws
     internalApiPaths:
       - /api/v1/internal
@@ -1854,6 +1859,9 @@ secrets:
     hunterApiKeyKey: hunter-api-key
     # Apollo.io key for the people directory (rule 44).
     apolloApiKeyKey: apollo-api-key
+    # Shared secret the landing Worker sends to /api/v1/webhooks/landing-leads, and where those leads are mailed.
+    landingLeadWebhookSecretKey: landing-lead-webhook-secret
+    landingLeadNotifyToKey: landing-lead-notify-to
     values:
       brandSession: ""
       outreachPepper: ""
@@ -1861,6 +1869,8 @@ secrets:
       googleClientSecret: ""
       hunterApiKey: ""
       apolloApiKey: ""
+      landingLeadWebhookSecret: ""
+      landingLeadNotifyTo: ""
   smtp:
     name: dalai-backend-smtp
     usernameKey: smtp-username
