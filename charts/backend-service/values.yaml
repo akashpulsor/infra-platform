@@ -198,7 +198,7 @@ services:
       type: Recreate
     image:
       repository: tenant-service
-      tag: "5.0.161-new-brands-campaign"
+      tag: "5.0.162-owner-alerts"
     service:
       port: 8080
       targetPort: 8080
