@@ -1,6 +1,6 @@
 image:
   repository: akashtripathi/creator-ui
-  tag: 0.1.475-charge-client
+  tag: 0.1.476-wedding-video-quote
   pullPolicy: IfNotPresent
 replicaCount: 1
 service:
