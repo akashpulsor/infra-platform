@@ -867,4 +867,17 @@ SMTP login. Optional keys: without them the service logs codes instead of mailin
       name: {{ .Values.secrets.smtp.name }}
       key: {{ .Values.secrets.smtp.fromKey }}
       optional: true
+{{- /* Couples pay for the card through the same Razorpay account as billing-service. */}}
+- name: INVITATION_RAZORPAY_KEYID
+  valueFrom:
+    secretKeyRef:
+      name: {{ .Values.secrets.razorpay.name }}
+      key: {{ .Values.secrets.razorpay.keyIdKey }}
+      optional: true
+- name: INVITATION_RAZORPAY_KEYSECRET
+  valueFrom:
+    secretKeyRef:
+      name: {{ .Values.secrets.razorpay.name }}
+      key: {{ .Values.secrets.razorpay.keySecretKey }}
+      optional: true
 {{- end -}}
