@@ -965,7 +965,7 @@ services:
     preStopSleepSeconds: 10
     image:
       repository: pre-production-service
-      tag: "0.4.9-invites-wallet-ai"
+      tag: "0.5.0-invites-creators"
     service:
       port: 8080
       targetPort: 8080
