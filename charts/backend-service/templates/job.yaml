@@ -62,6 +62,7 @@ spec:
                   -s enabled=true \
                   -s displayName="Dalai LLAMA Platform" \
                   -s registrationAllowed=true \
+                  -s registrationEmailAsUsername=true \
                   -s resetPasswordAllowed=true \
                   -s loginWithEmailAllowed=true \
                   -s loginTheme=dalaillama \

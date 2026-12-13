@@ -42,6 +42,8 @@ data:
 
       "registrationAllowed": true,
 
+      "registrationEmailAsUsername": true,
+
       "loginWithEmailAllowed": true,
 
       "duplicateEmailsAllowed": false,
