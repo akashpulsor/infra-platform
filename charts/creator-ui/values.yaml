@@ -1,6 +1,6 @@
 image:
   repository: akashtripathi/creator-ui
-  tag: 0.1.470-wedding-mode
+  tag: 0.1.471-fast-phone
   pullPolicy: IfNotPresent
 replicaCount: 1
 service:
