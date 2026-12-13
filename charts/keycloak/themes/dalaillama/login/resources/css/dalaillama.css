@@ -675,3 +675,14 @@ input[type="submit"]:active,
     animation-iteration-count: 1 !important;
   }
 }
+/* Without the stock PatternFly sheets (dropped for speed): centre the brand, draw the eye icons. */
+#kc-header { text-align: center; }
+.pf-c-button.pf-m-control i.fa-eye,
+.pf-c-button.pf-m-control i.fa-eye-slash {
+  display: inline-block; width: 18px; height: 18px; background: currentColor;
+  -webkit-mask: var(--kc-eye) center / contain no-repeat; mask: var(--kc-eye) center / contain no-repeat;
+  --kc-eye: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E");
+}
+.pf-c-button.pf-m-control i.fa-eye-slash {
+  --kc-eye: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12s3.5-7 10-7c2 0 3.7.6 5.1 1.5M22 12s-3.5 7-10 7c-2 0-3.7-.6-5.1-1.5'/%3E%3Cpath d='M3 3l18 18'/%3E%3C/svg%3E");
+}
