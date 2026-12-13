@@ -1,6 +1,6 @@
 image:
   repository: akashtripathi/creator-ui
-  tag: 0.1.471-fast-phone
+  tag: 0.1.472-wedding-fullscreen
   pullPolicy: IfNotPresent
 replicaCount: 1
 service:
