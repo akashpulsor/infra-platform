@@ -109,6 +109,9 @@ spec:
           # Creator showcase: anonymous visitor id for plays, likes and reports.
           - X-Visitor-Id
 
+          # Wedding invitation studio: the couple's sign-in session.
+          - X-Invite-Session
+
         allowCredentials: true
 
         maxAge: 86400s

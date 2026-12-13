@@ -844,3 +844,27 @@ it tenant-service answers YouTube requests with 503 "not set up yet". */}}
 - name: MINIO_BUCKET_CREATOR_EXPORTS
   value: {{ .Values.minio.buckets.creatorExports | default "creator-exports" | quote }}
 {{- end -}}
+
+
+{{/* Invitation studio (pre-production-service): mails couples their login code over the shared
+SMTP login. Optional keys: without them the service logs codes instead of mailing them. */}}
+{{- define "dalai-backend.invitation-envs" -}}
+- name: INVITATION_MAIL_USERNAME
+  valueFrom:
+    secretKeyRef:
+      name: {{ .Values.secrets.smtp.name }}
+      key: {{ .Values.secrets.smtp.usernameKey }}
+      optional: true
+- name: INVITATION_MAIL_PASSWORD
+  valueFrom:
+    secretKeyRef:
+      name: {{ .Values.secrets.smtp.name }}
+      key: {{ .Values.secrets.smtp.passwordKey }}
+      optional: true
+- name: INVITATION_MAIL_FROM
+  valueFrom:
+    secretKeyRef:
+      name: {{ .Values.secrets.smtp.name }}
+      key: {{ .Values.secrets.smtp.fromKey }}
+      optional: true
+{{- end -}}

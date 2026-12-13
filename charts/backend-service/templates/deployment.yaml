@@ -112,6 +112,9 @@ spec:
             {{- include "dalai-backend.smtp-envs" $ | nindent 12 }}
             {{- include "dalai-backend.youtube-envs" $ | nindent 12 }}
             {{- end }}
+            {{- if eq $serviceName "preProductionService" }}
+            {{- include "dalai-backend.invitation-envs" $ | nindent 12 }}
+            {{- end }}
             {{- if eq $serviceName "productService" }}
             {{- include "dalai-backend.product-integrations" $ | nindent 12 }}
             {{- end }}

@@ -14,6 +14,12 @@ global:
     name: central-gateway
   cors:
     allowOrigins:
+      # Landing site: the invitation studio and /w/<link> pages call the API from the apex domain,
+      # which the *.dalaillama.in regex below does not match.
+      - type: exact
+        value: "https://dalaillama.in"
+      - type: exact
+        value: "https://www.dalaillama.in"
       - type: exact
         value: "https://dashboard.dalaillama.in"
       - type: exact
@@ -925,6 +931,14 @@ services:
       - path: /v1/public/projects
         timeout: 90s
         retries: false
+      # Wedding invitation studio (package preprod.invitation, tables inv_*). Couples sign in with a
+      # mailed code, so their studio lives under /v1/public/invites with an X-Invite-Session header;
+      # creators' own templates are under /v1/invites. Scoped prefixes, not /v1/public, so nothing
+      # else is shadowed. retries off: publish and AI orders charge a wallet; 60s covers uploads.
+      - path: /v1/public/invites
+        timeout: 60s
+        retries: false
+      - /v1/invites
     internalApiPaths:
       - /api/v1/internal
       - /actuator
@@ -986,7 +1000,7 @@ services:
       SHOW_SQL: "false"
       SPRING_FLYWAY_ENABLED: "true"
       LOG_LEVEL: "INFO"
-      CORS_ALLOWED_ORIGINS: "https://dalaillama-dev.local:8443,https://dashboard.dalaillama.in,https://creator.dalaillama.in,https://platform.dalaillama.in,https://brands.dalaillama.in,http://localhost:8081,http://localhost:5177,http://localhost:5172,http://localhost:5173,http://localhost:5174,http://localhost:5175,http://auth.localhost:8081"
+      CORS_ALLOWED_ORIGINS: "https://dalaillama.in,https://www.dalaillama.in,https://dalaillama-dev.local:8443,https://dashboard.dalaillama.in,https://creator.dalaillama.in,https://platform.dalaillama.in,https://brands.dalaillama.in,http://localhost:8081,http://localhost:5177,http://localhost:5172,http://localhost:5173,http://localhost:5174,http://localhost:5175,http://auth.localhost:8081"
       CORS_ALLOWED_METHODS: "GET,POST,PUT,DELETE,PATCH,OPTIONS"
       CORS_MAX_AGE: "86400"
       SERVER_PORT: "8080"
@@ -995,6 +1009,14 @@ services:
       PRE_PROD_DEFAULT_TEXT_MODEL: "gemini-2.5-flash"
       CRITIC_SERVICE_BASE_URL: "http://critic-service.apps.svc.cluster.local:8080"
       MINIO_PUBLIC_URL: "https://media.dalaillama.in"
+      # Invitation studio. Login codes go out over the same Hostinger SMTP as tenant-service
+      # (user/password/from come from secrets.smtp via the invitation-envs helper).
+      INVITATION_MAIL_HOST: "smtp.hostinger.com"
+      INVITATION_MAIL_PORT: "587"
+      INVITATION_PUBLIC_BASE_URL: "https://dalaillama.in/w/"
+      # Platform tenant whose llm-gateway wallet pays for AI portraits. Unset = portrait orders fail
+      # and are refunded automatically. Uncomment with the funded platform tenant's UUID.
+      # INVITATION_AI_TENANT_ID: "<tenant-uuid>"
   # --- CRITIC SERVICE ---
 
   criticService:
