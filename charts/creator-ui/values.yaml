@@ -1,6 +1,6 @@
 image:
   repository: akashtripathi/creator-ui
-  tag: 0.1.477-card-music
+  tag: 0.1.478-native-studio
   pullPolicy: IfNotPresent
 replicaCount: 1
 service:
