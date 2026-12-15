@@ -1,6 +1,6 @@
 image:
   repository: akashtripathi/creator-ui
-  tag: 0.1.478-native-studio
+  tag: 0.1.479-wallet-fund
   pullPolicy: IfNotPresent
 replicaCount: 1
 service:
