@@ -45,7 +45,7 @@ SERVICES=(
     "tenant-service:5.0.162-owner-alerts"
     "product-service:5.0.101-grant-view-tx"
     "billing-service:5.0.122-brand-matching"
-    "llm-gateway:0.2.77-topaz-fal-rate"
+    "llm-gateway:0.2.78-thinking-cost"
     "video-generation-service:0.2.112-break-even"
     "post-production-service:0.1.46-upload-stamp"
     "pre-production-service:0.5.7-story-wardrobe"
