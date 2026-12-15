@@ -1,6 +1,6 @@
 image:
   repository: akashtripathi/creator-ui
-  tag: 0.1.480-wallet-ideas
+  tag: 0.1.481-shot-hooks
   pullPolicy: IfNotPresent
 replicaCount: 1
 service:
