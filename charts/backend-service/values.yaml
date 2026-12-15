@@ -969,7 +969,7 @@ services:
     preStopSleepSeconds: 10
     image:
       repository: pre-production-service
-      tag: "0.5.5-card-music"
+      tag: "0.5.6-native-studio"
     service:
       port: 8080
       targetPort: 8080
