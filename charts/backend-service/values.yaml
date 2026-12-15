@@ -709,7 +709,7 @@ services:
       CORS_MAX_AGE: "86400"
       SERVER_PORT: "8080"
       LLM_GATEWAY_BASE_URL: "http://llm-gateway.apps.svc.cluster.local:8080"
-      VIDEO_GEN_DEFAULT_MODEL: "seedance-v1"
+      VIDEO_GEN_DEFAULT_MODEL: "bytedance/seedance-2.0/fast"
       VIDEO_GEN_COMPRESSION_MODEL: "gemini-2.5-flash"
       # The longest clip a shot may be extended to so its line is not cut off. NOT a provider
       # limit: fal.ai's alibaba/wan-3.0-prime documents duration as a free parameter defaulting to
