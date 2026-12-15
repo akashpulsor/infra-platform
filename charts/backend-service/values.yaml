@@ -931,14 +931,18 @@ services:
       - path: /v1/public/projects
         timeout: 90s
         retries: false
-      # Wedding invitation studio (package preprod.invitation, tables inv_*). Couples sign in with a
-      # mailed code, so their studio lives under /v1/public/invites with an X-Invite-Session header;
-      # creators' own templates are under /v1/invites. Scoped prefixes, not /v1/public, so nothing
-      # else is shadowed. retries off: publish and AI orders charge a wallet; 60s covers uploads.
+      # Wedding invitation studio (package preprod.invitation, tables inv_*). dalaillama.in's studio
+      # lives under /v1/public/invites with an X-Invite-Session header; the creator app calls the same
+      # studio with its Keycloak token under /v1/invites (/v1/invites/studio as a creator,
+      # /v1/invites/couple-studio as a couple), plus creators' own templates. Scoped prefixes, not
+      # /v1/public, so nothing else is shadowed. retries off on both: publish and AI orders charge a
+      # wallet; 60s covers uploads.
       - path: /v1/public/invites
         timeout: 60s
         retries: false
-      - /v1/invites
+      - path: /v1/invites
+        timeout: 60s
+        retries: false
     internalApiPaths:
       - /api/v1/internal
       - /actuator
