@@ -1,6 +1,6 @@
 image:
   repository: akashtripathi/creator-ui
-  tag: 0.1.479-wallet-fund
+  tag: 0.1.480-wallet-ideas
   pullPolicy: IfNotPresent
 replicaCount: 1
 service:
