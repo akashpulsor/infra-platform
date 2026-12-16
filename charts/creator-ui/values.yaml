@@ -1,6 +1,6 @@
 image:
   repository: akashtripathi/creator-ui
-  tag: 0.1.482-scene-look
+  tag: 0.1.483-outfit-photo
   pullPolicy: IfNotPresent
 replicaCount: 1
 service:
