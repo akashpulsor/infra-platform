@@ -536,7 +536,7 @@ services:
     preStopSleepSeconds: 10
     image:
       repository: llm-gateway
-      tag: "0.2.78-thinking-cost"
+      tag: "0.2.79-scene-look"
     service:
       port: 8080
       targetPort: 8080
@@ -969,7 +969,7 @@ services:
     preStopSleepSeconds: 10
     image:
       repository: pre-production-service
-      tag: "0.5.7-story-wardrobe"
+      tag: "0.5.8-scene-look"
     service:
       port: 8080
       targetPort: 8080
