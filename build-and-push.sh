@@ -48,7 +48,7 @@ SERVICES=(
     "llm-gateway:0.2.79-scene-look"
     "video-generation-service:0.2.112-break-even"
     "post-production-service:0.1.46-upload-stamp"
-    "pre-production-service:0.5.8-scene-look"
+    "pre-production-service:0.5.9-identity-only"
     "critic-service:0.1.2-gemini-embedding-001"
     "creative-planning-service:0.1.37-brand-matching"
     "trend-intelligence-service:0.1.0"

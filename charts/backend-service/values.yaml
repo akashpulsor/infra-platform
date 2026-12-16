@@ -969,7 +969,7 @@ services:
     preStopSleepSeconds: 10
     image:
       repository: pre-production-service
-      tag: "0.5.8-scene-look"
+      tag: "0.5.9-identity-only"
     service:
       port: 8080
       targetPort: 8080

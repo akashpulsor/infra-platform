@@ -1,6 +1,6 @@
 image:
   repository: akashtripathi/creator-ui
-  tag: 0.1.481-shot-hooks
+  tag: 0.1.482-scene-look
   pullPolicy: IfNotPresent
 replicaCount: 1
 service:
