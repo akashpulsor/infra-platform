@@ -46,7 +46,7 @@ SERVICES=(
     "product-service:5.0.101-grant-view-tx"
     "billing-service:5.0.122-brand-matching"
     "llm-gateway:0.2.79-scene-look"
-    "video-generation-service:0.2.112-break-even"
+    "video-generation-service:0.2.113-identity-only"
     "post-production-service:0.1.46-upload-stamp"
     "pre-production-service:0.5.10-outfit-photo"
     "critic-service:0.1.2-gemini-embedding-001"
