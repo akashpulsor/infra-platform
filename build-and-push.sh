@@ -98,6 +98,18 @@ run() {
     fi
 }
 
+# Every akashtripathi/* Docker Hub repo is public: refuse to push an image that carries a secret
+# (ai-service:1.0.5 shipped /app/.env and leaked the Gemini key to bots, Dec 2026).
+secret_check() {
+    local image="$1" cid status
+    if $DRY_RUN; then echo "  [dry-run] secret check ${image}"; return 0; fi
+    cid=$(docker create "$image") || return 1
+    docker export "$cid" | python -I "${SECRET_CHECK_SCRIPT}" "$image"
+    status=${PIPESTATUS[1]}
+    docker rm "$cid" >/dev/null
+    return "$status"
+}
+
 echo "=================================================================="
 echo " Build + push ${#SERVICES[@]} service(s) to ${REGISTRY}/*"
 echo " Backend repo: ${BACKEND_REPO}"
@@ -107,6 +119,7 @@ for entry in "${SERVICES[@]}"; do
 done
 echo
 
+: "${SECRET_CHECK_SCRIPT:=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/image-secret-check.py}"
 # Docker builds need the backend repo as the build context.
 cd "$BACKEND_REPO"
 
@@ -150,6 +163,12 @@ for entry in "${SERVICES[@]}"; do
     if ! run docker build -f "${svc}/Dockerfile" -t "$image" .; then
         echo "  FAIL: build failed for ${svc}"
         FAILED+=("$svc (build)")
+        continue
+    fi
+
+    if ! secret_check "$image"; then
+        echo "  FAIL: secret found in ${svc} image -- not pushed"
+        FAILED+=("$svc (secret in image)")
         continue
     fi
 

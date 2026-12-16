@@ -51,7 +51,20 @@ run() {
     if $DRY_RUN; then echo "  [dry-run] $*"; else echo "  \$ $*"; "$@"; fi
 }
 
+# Every akashtripathi/* Docker Hub repo is public: refuse to push an image that carries a secret
+# (ai-service:1.0.5 shipped /app/.env and leaked the Gemini key to bots, Dec 2026).
+secret_check() {
+    local image="$1" cid status
+    if $DRY_RUN; then echo "  [dry-run] secret check ${image}"; return 0; fi
+    cid=$(docker create "$image") || return 1
+    docker export "$cid" | python -I "${SECRET_CHECK_SCRIPT}" "$image"
+    status=${PIPESTATUS[1]}
+    docker rm "$cid" >/dev/null
+    return "$status"
+}
+
 cd "$SCRIPT_DIR"
+export SECRET_CHECK_SCRIPT="$SCRIPT_DIR/image-secret-check.py"
 summary="$(printf '%s, ' "${BACKEND[@]}" ${UI_TAG:+"creator-ui ${UI_TAG}"} ${PLATFORM_UI_TAG:+"platform-ui ${PLATFORM_UI_TAG}"} | sed 's/:/ /g; s/, $//')"
 
 if $BUILD; then
@@ -83,6 +96,7 @@ if [[ -n "$UI_TAG" ]]; then
     [[ -d "$UI_REPO" ]] || { echo "ERROR: UI repo not found; set UI_REPO=/path/to/dalai-llama"; exit 1; }
     image="${REGISTRY}/creator-ui:${UI_TAG}"
     run docker build -f "${UI_REPO}/apps/creator-ui/Dockerfile" -t "$image" "$UI_REPO"
+    secret_check "$image" || exit 1
     run docker push "$image"
     run sed -i "s|^  tag: .*|  tag: ${UI_TAG}|" charts/creator-ui/values.yaml
 fi
@@ -92,6 +106,7 @@ if [[ -n "$PLATFORM_UI_TAG" ]]; then
     [[ -d "$UI_REPO" ]] || { echo "ERROR: UI repo not found; set UI_REPO=/path/to/dalai-llama"; exit 1; }
     image="${REGISTRY}/platform-ui:${PLATFORM_UI_TAG}"
     run docker build -f "${UI_REPO}/apps/platform-ui/Dockerfile" -t "$image" "$UI_REPO"
+    secret_check "$image" || exit 1
     run docker push "$image"
     run sed -i "s|^  tag: .*|  tag: ${PLATFORM_UI_TAG}|" charts/platform-ui/values.yaml
 fi
