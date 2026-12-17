@@ -48,7 +48,7 @@ SERVICES=(
     "llm-gateway:0.2.80-image-cost"
     "video-generation-service:0.2.114-no-gemini"
     "post-production-service:0.1.47-film-finish"
-    "pre-production-service:0.5.11-guest-studio"
+    "pre-production-service:0.5.12-password-save"
     "critic-service:0.1.2-gemini-embedding-001"
     "creative-planning-service:0.1.37-brand-matching"
     "trend-intelligence-service:0.1.0"
