@@ -47,7 +47,7 @@ SERVICES=(
     "billing-service:5.0.122-brand-matching"
     "llm-gateway:0.2.80-image-cost"
     "video-generation-service:0.2.114-no-gemini"
-    "post-production-service:0.1.46-upload-stamp"
+    "post-production-service:0.1.47-film-finish"
     "pre-production-service:0.5.10-outfit-photo"
     "critic-service:0.1.2-gemini-embedding-001"
     "creative-planning-service:0.1.37-brand-matching"
