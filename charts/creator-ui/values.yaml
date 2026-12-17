@@ -1,6 +1,6 @@
 image:
   repository: akashtripathi/creator-ui
-  tag: 0.1.485-safe-transitions
+  tag: 0.1.486-film-editor
   pullPolicy: IfNotPresent
 replicaCount: 1
 service:
