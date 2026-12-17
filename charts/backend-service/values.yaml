@@ -1018,6 +1018,10 @@ services:
       INVITATION_MAIL_HOST: "smtp.hostinger.com"
       INVITATION_MAIL_PORT: "587"
       INVITATION_PUBLIC_BASE_URL: "https://dalaillama.in/w/"
+      # Who makes invitation videos bought with a card: mailed each one with a 24-hour deadline.
+      INVITATION_OPS_EMAIL: "akashtripathi.2801@gmail.com"
+      # Finished invitation videos (MP4) are uploaded through invite-video.sh; photos stay capped at 10 MB.
+      PRE_PROD_MAX_UPLOAD_SIZE_MB: "80"
       # Platform tenant whose llm-gateway wallet pays for AI portraits. Unset = portrait orders fail
       # and are refunded automatically. Uncomment with the funded platform tenant's UUID.
       # INVITATION_AI_TENANT_ID: "<tenant-uuid>"
