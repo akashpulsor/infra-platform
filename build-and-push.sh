@@ -47,7 +47,7 @@ SERVICES=(
     "billing-service:5.0.122-brand-matching"
     "llm-gateway:0.2.81-kling-edit"
     "video-generation-service:0.2.114-no-gemini"
-    "post-production-service:0.1.49-film-editor"
+    "post-production-service:0.1.50-section-edit"
     "pre-production-service:0.5.14-card-video"
     "critic-service:0.1.2-gemini-embedding-001"
     "creative-planning-service:0.1.37-brand-matching"

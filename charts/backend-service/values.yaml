@@ -796,7 +796,7 @@ services:
     preStopSleepSeconds: 10
     image:
       repository: post-production-service
-      tag: "0.1.49-film-editor"
+      tag: "0.1.50-section-edit"
     service:
       port: 8080
       targetPort: 8080
