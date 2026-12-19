@@ -1,6 +1,6 @@
 image:
   repository: akashtripathi/creator-ui
-  tag: 0.1.486-film-editor
+  tag: 0.1.487-guest-price
   pullPolicy: IfNotPresent
 replicaCount: 1
 service:
