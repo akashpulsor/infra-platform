@@ -45,7 +45,7 @@ SERVICES=(
     "tenant-service:5.0.162-owner-alerts"
     "product-service:5.0.101-grant-view-tx"
     "billing-service:5.0.122-brand-matching"
-    "llm-gateway:0.2.80-image-cost"
+    "llm-gateway:0.2.81-kling-edit"
     "video-generation-service:0.2.114-no-gemini"
     "post-production-service:0.1.49-film-editor"
     "pre-production-service:0.5.14-card-video"
