@@ -1,6 +1,6 @@
 image:
   repository: akashtripathi/creator-ui
-  tag: 0.1.487-guest-price
+  tag: 0.1.488-kling-edit
   pullPolicy: IfNotPresent
 replicaCount: 1
 service:
