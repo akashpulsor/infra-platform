@@ -45,7 +45,7 @@ SERVICES=(
     "tenant-service:5.0.163-film-languages"
     "product-service:5.0.101-grant-view-tx"
     "billing-service:5.0.122-brand-matching"
-    "llm-gateway:0.2.82-film-dub"
+    "llm-gateway:0.2.83-music-cues"
     "video-generation-service:0.2.114-no-gemini"
     "post-production-service:0.1.52-film-versions"
     "pre-production-service:0.5.14-card-video"
