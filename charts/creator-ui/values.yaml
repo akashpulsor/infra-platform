@@ -1,6 +1,6 @@
 image:
   repository: akashtripathi/creator-ui
-  tag: 0.1.490-film-languages
+  tag: 0.1.491-editor-versions-voices
   pullPolicy: IfNotPresent
 replicaCount: 1
 service:
