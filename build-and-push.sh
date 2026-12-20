@@ -47,7 +47,7 @@ SERVICES=(
     "billing-service:5.0.122-brand-matching"
     "llm-gateway:0.2.82-film-dub"
     "video-generation-service:0.2.114-no-gemini"
-    "post-production-service:0.1.50-section-edit"
+    "post-production-service:0.1.51-film-dub"
     "pre-production-service:0.5.14-card-video"
     "critic-service:0.1.2-gemini-embedding-001"
     "creative-planning-service:0.1.37-brand-matching"
