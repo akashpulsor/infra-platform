@@ -796,7 +796,7 @@ services:
     preStopSleepSeconds: 10
     image:
       repository: post-production-service
-      tag: "0.1.52-film-versions"
+      tag: "0.1.53-caption-place-voices"
     service:
       port: 8080
       targetPort: 8080
