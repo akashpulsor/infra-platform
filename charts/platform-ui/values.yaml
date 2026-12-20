@@ -1,6 +1,6 @@
 image:
   repository: akashtripathi/platform-ui
-  tag: 1.0.26-llp-refunds
+  tag: 1.0.27-film-languages
   pullPolicy: IfNotPresent
 
 replicaCount: 1
