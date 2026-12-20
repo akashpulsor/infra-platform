@@ -1,6 +1,6 @@
 image:
   repository: akashtripathi/creator-ui
-  tag: 0.1.489-film-dialogue
+  tag: 0.1.490-film-languages
   pullPolicy: IfNotPresent
 replicaCount: 1
 service:
