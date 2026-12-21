@@ -204,7 +204,7 @@ services:
       type: Recreate
     image:
       repository: tenant-service
-      tag: "5.0.163-film-languages"
+      tag: "5.0.164-phone-only-leads"
     service:
       port: 8080
       targetPort: 8080
