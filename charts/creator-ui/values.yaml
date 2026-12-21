@@ -1,6 +1,6 @@
 image:
   repository: akashtripathi/creator-ui
-  tag: 0.1.491-editor-versions-voices
+  tag: 0.1.492-revoice-caption-size
   pullPolicy: IfNotPresent
 replicaCount: 1
 service:
