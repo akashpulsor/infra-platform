@@ -969,7 +969,7 @@ services:
     preStopSleepSeconds: 10
     image:
       repository: pre-production-service
-      tag: "0.5.17-payment-id"
+      tag: "0.5.18-free-card"
     service:
       port: 8080
       targetPort: 8080
