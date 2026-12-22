@@ -1,6 +1,6 @@
 image:
   repository: akashtripathi/creator-ui
-  tag: 0.1.492-revoice-caption-size
+  tag: 0.1.493-stale-login
   pullPolicy: IfNotPresent
 replicaCount: 1
 service:
