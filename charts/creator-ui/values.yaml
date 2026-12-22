@@ -1,6 +1,6 @@
 image:
   repository: akashtripathi/creator-ui
-  tag: 0.1.493-stale-login
+  tag: 0.1.494-film-versions
   pullPolicy: IfNotPresent
 replicaCount: 1
 service:
