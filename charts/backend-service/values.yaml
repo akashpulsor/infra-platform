@@ -969,7 +969,7 @@ services:
     preStopSleepSeconds: 10
     image:
       repository: pre-production-service
-      tag: "0.5.20-four-plans"
+      tag: "0.5.21-free-testing"
     service:
       port: 8080
       targetPort: 8080
@@ -1025,6 +1025,9 @@ services:
       # Platform tenant whose llm-gateway wallet pays for AI songs on the card video + AI song plan
       # (the couple has paid for the plan; they never see a wallet). The owner's creator tenant.
       INVITATION_AI_TENANT_ID: "fe453057-9ba2-4b73-b819-2a1af0c05851"
+      # Free testing (23 Dec 2026): every card checkout is paid at once with no Razorpay, to try each plan.
+      # Set back to "false" (or remove) and release to take money again.
+      INVITATION_FREE_TESTING: "true"
   # --- CRITIC SERVICE ---
 
   criticService:
