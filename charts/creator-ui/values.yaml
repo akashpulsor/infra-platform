@@ -1,6 +1,6 @@
 image:
   repository: akashtripathi/creator-ui
-  tag: 0.1.497-four-plans
+  tag: 0.1.498-free-card
   pullPolicy: IfNotPresent
 replicaCount: 1
 service:
