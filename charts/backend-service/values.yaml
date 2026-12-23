@@ -969,7 +969,7 @@ services:
     preStopSleepSeconds: 10
     image:
       repository: pre-production-service
-      tag: "0.5.23-video-pay-to-download"
+      tag: "0.5.24-payments-on"
     service:
       port: 8080
       targetPort: 8080

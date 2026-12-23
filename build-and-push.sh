@@ -48,7 +48,7 @@ SERVICES=(
     "llm-gateway:0.2.83-music-cues"
     "video-generation-service:0.2.114-no-gemini"
     "post-production-service:0.1.56-film-versions"
-    "pre-production-service:0.5.23-video-pay-to-download"
+    "pre-production-service:0.5.24-payments-on"
     "critic-service:0.1.2-gemini-embedding-001"
     "creative-planning-service:0.1.37-brand-matching"
     "trend-intelligence-service:0.1.0"
