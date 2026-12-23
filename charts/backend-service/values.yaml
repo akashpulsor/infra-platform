@@ -969,7 +969,7 @@ services:
     preStopSleepSeconds: 10
     image:
       repository: pre-production-service
-      tag: "0.5.21-free-testing"
+      tag: "0.5.22-signup-relation"
     service:
       port: 8080
       targetPort: 8080
