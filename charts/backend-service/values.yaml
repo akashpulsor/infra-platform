@@ -969,7 +969,7 @@ services:
     preStopSleepSeconds: 10
     image:
       repository: pre-production-service
-      tag: "0.5.19-card-video-2599"
+      tag: "0.5.20-four-plans"
     service:
       port: 8080
       targetPort: 8080
@@ -1022,9 +1022,9 @@ services:
       INVITATION_OPS_EMAIL: "akashtripathi.2801@gmail.com"
       # Finished invitation videos (MP4) are uploaded through invite-video.sh; photos stay capped at 10 MB.
       PRE_PROD_MAX_UPLOAD_SIZE_MB: "80"
-      # Platform tenant whose llm-gateway wallet pays for AI portraits. Unset = portrait orders fail
-      # and are refunded automatically. Uncomment with the funded platform tenant's UUID.
-      # INVITATION_AI_TENANT_ID: "<tenant-uuid>"
+      # Platform tenant whose llm-gateway wallet pays for AI songs on the card video + AI song plan
+      # (the couple has paid for the plan; they never see a wallet). The owner's creator tenant.
+      INVITATION_AI_TENANT_ID: "fe453057-9ba2-4b73-b819-2a1af0c05851"
   # --- CRITIC SERVICE ---
 
   criticService:
