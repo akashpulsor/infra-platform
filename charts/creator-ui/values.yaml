@@ -1,6 +1,6 @@
 image:
   repository: akashtripathi/creator-ui
-  tag: 0.1.496-video-page-view-only
+  tag: 0.1.497-four-plans
   pullPolicy: IfNotPresent
 replicaCount: 1
 service:
