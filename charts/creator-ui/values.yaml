@@ -1,6 +1,6 @@
 image:
   repository: akashtripathi/creator-ui
-  tag: 0.1.501-ux-step-bar
+  tag: 0.1.502-venue-search
   pullPolicy: IfNotPresent
 replicaCount: 1
 service:
