@@ -199,6 +199,16 @@ spec:
             host: pre-production-service.apps.svc.cluster.local
             port:
               number: 8080
+    # Invitation studio (Cards and Uploads tabs): every card, live or draft, and the photos and
+    # songs people uploaded. Read-only; the invites live in pre-production-service.
+    - match:
+        - uri:
+            prefix: /api/v1/internal/admin/invites
+      route:
+        - destination:
+            host: pre-production-service.apps.svc.cluster.local
+            port:
+              number: 8080
     # Loki HTTP API for same-origin queries from /admin's Live errors tab. Auth is enforced by
     # the same oauth2-proxy + dalai_admin gate as the rest of ops.dalaillama.in -- no extra
     # perimeter here. The path is stable per Loki's HTTP API contract (/loki/api/v1/query_range,
